@@ -40,6 +40,8 @@ digraph brainstorming {
     "Present design sections" [shape=box];
     "User approves design?" [shape=diamond];
     "Write design doc" [shape=box];
+    "Share with team? (superfriends)" [shape=diamond];
+    "Invoke superfriends skill" [shape=box];
     "Invoke writing-plans skill" [shape=doublecircle];
 
     "Explore project context" -> "Ask clarifying questions";
@@ -48,17 +50,20 @@ digraph brainstorming {
     "Present design sections" -> "User approves design?";
     "User approves design?" -> "Present design sections" [label="no, revise"];
     "User approves design?" -> "Write design doc" [label="yes"];
-    "Write design doc" -> "Invoke writing-plans skill";
+    "Write design doc" -> "Share with team? (superfriends)";
+    "Share with team? (superfriends)" -> "Invoke superfriends skill" [label="yes"];
+    "Share with team? (superfriends)" -> "Invoke writing-plans skill" [label="no"];
+    "Invoke superfriends skill" -> "Invoke writing-plans skill";
 }
 ```
 
-**The terminal state is invoking writing-plans.** Do NOT invoke frontend-design, mcp-builder, or any other implementation skill. The ONLY skill you invoke after brainstorming is writing-plans.
+**The terminal state is invoking writing-plans.** Do NOT invoke frontend-design, mcp-builder, or any other implementation skill. The only skills you may invoke after brainstorming are `superfriends` (optional) and then `writing-plans`.
 
 ## The Process
 
 **Understanding the idea:**
 - Check out the current project state first (files, docs, recent commits)
-- If the user provides a Linear issue URL or ID, fetch it via the Linear MCP server and treat its title, description, and comments as additional project context
+- If the user provides a Linear issue URL or ID, fetch it via the Linear MCP server and treat its title, description, and comments as additional project context. If the Linear MCP server is unavailable, note this and proceed without it.
 - Ask questions one at a time to refine the idea
 - Prefer multiple choice questions when possible, but open-ended is fine too
 - Only one question per message - if a topic needs more exploration, break it into multiple questions
@@ -85,7 +90,7 @@ digraph brainstorming {
 
 **Implementation:**
 - Ask: "Would you like to share this design with your team for feedback before continuing? I can post it to Linear and Slack (superfriends). This is optional — say yes to share, or no to go straight to the implementation plan."
-- If yes → invoke the `superfriends` skill
+- If yes → invoke the `superfriends` skill; after it completes, invoke the `writing-plans` skill
 - If no → invoke the `writing-plans` skill
 - Do NOT invoke any other skill. superfriends (if chosen) or writing-plans is the next step.
 
