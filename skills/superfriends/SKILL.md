@@ -1,6 +1,6 @@
 ---
 name: superfriends
-description: Use when a design has been approved and you want to share it with teammates for feedback before starting implementation. Handles posting to Linear and Slack, waiting in-session for async responses, and resuming with feedback context.
+description: Use when a design has been approved and the team wants to share it with teammates for feedback before starting implementation.
 ---
 
 # Superfriends: Collaborative Design Review
@@ -20,7 +20,7 @@ If either is missing, tell the user what needs to be configured and stop. Do not
 ## Phase 1 — Share
 
 1. Read the design doc from `docs/plans/` (the most recently written one, or ask the user to confirm which one)
-2. Post the full design as a **comment** on the existing Linear issue (provided at the start of brainstorming). Include: what we're building, why, and the approach. Omit file paths, implementation steps, and code snippets.
+2. Post the full design as a **comment** on the existing Linear issue (provided at the start of brainstorming). If the Linear issue ID is not in session context, ask the user before proceeding. Include: what we're building, why, and the approach. Omit file paths, implementation steps, and code snippets.
 3. Ask the user which Slack channel to post to (if not already known in the session)
 4. Compose a Slack message:
    - 2-3 sentence plain-prose summary of what's being built and why
@@ -43,7 +43,7 @@ When the user returns and says anything:
 2. Fetch the Linear issue comments via MCP
 3. Summarize what was said. If nothing was said, note that clearly.
 4. Ask: **"Based on this feedback, would you like to revisit the design, or continue to the implementation plan?"**
-5. If revisit → re-enter brainstorming with the feedback as additional context
+5. If revisit → invoke the `brainstorming` skill with the feedback as additional context
 6. If continue → invoke `writing-plans`
 
 ## What Gets Shared (and What Doesn't)
