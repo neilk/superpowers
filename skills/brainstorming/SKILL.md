@@ -58,6 +58,7 @@ digraph brainstorming {
 
 **Understanding the idea:**
 - Check out the current project state first (files, docs, recent commits)
+- If the user provides a Linear issue URL or ID, fetch it via the Linear MCP server and treat its title, description, and comments as additional project context
 - Ask questions one at a time to refine the idea
 - Prefer multiple choice questions when possible, but open-ended is fine too
 - Only one question per message - if a topic needs more exploration, break it into multiple questions
