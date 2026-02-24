@@ -79,6 +79,8 @@ Start a new session in your chosen platform and ask for something that should tr
 
 1. **brainstorming** - Activates before writing code. Refines rough ideas through questions, explores alternatives, presents design in sections for validation. Saves design document.
 
+1.5. **superfriends** (optional) - After design approval, shares the design with teammates via a Slack post and a Linear issue comment. Waits in-session for async feedback, fetches replies on resume, and optionally re-enters brainstorming before continuing to the implementation plan.
+
 2. **using-git-worktrees** - Activates after design approval. Creates isolated workspace on new branch, runs project setup, verifies clean test baseline.
 
 3. **writing-plans** - Activates with approved design. Breaks work into bite-sized tasks (2-5 minutes each). Every task has exact file paths, complete code, verification steps.
@@ -106,6 +108,7 @@ Start a new session in your chosen platform and ask for something that should tr
 
 **Collaboration** 
 - **brainstorming** - Socratic design refinement
+- **superfriends** - Optional team design review via Linear + Slack before implementation starts
 - **writing-plans** - Detailed implementation plans
 - **executing-plans** - Batch execution with checkpoints
 - **dispatching-parallel-agents** - Concurrent subagent workflows
