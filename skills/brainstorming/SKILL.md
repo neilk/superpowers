@@ -84,8 +84,10 @@ digraph brainstorming {
 - Commit the design document to git
 
 **Implementation:**
-- Invoke the writing-plans skill to create a detailed implementation plan
-- Do NOT invoke any other skill. writing-plans is the next step.
+- Ask: "Would you like to share this design with your team for feedback before continuing? I can post it to Linear and Slack (superfriends). This is optional — say yes to share, or no to go straight to the implementation plan."
+- If yes → invoke the `superfriends` skill
+- If no → invoke the `writing-plans` skill
+- Do NOT invoke any other skill. superfriends (if chosen) or writing-plans is the next step.
 
 ## Key Principles
 
